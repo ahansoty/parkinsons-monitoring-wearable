@@ -2,7 +2,7 @@
 
 All accelerometer inputs are times in seconds (any clock, may be bursty/uneven) and an
 (N, 3) array in g. Signals are resampled to a uniform grid before filtering because the
-USB event stream arrives in bursts (see HARDWARE_NOTES.md).
+USB event stream arrives in bursts (see hardware/NOTES.md).
 """
 from __future__ import annotations
 
