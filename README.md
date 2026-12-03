@@ -7,6 +7,8 @@ over iMessage when a check comes back much lower than usual, and sends the clini
 
 Built at MHacks 2026, where it won first place in the Tiger Data track.
 
+<p align="center"><img src="assets/device.jpg" width="820" alt="The FREE-WILi on the wrist showing the Get ready screen"></p>
+
 _Decision support for clinicians, not a diagnostic device. All patient data in the screenshots is synthetic._
 
 ## How it works
@@ -61,6 +63,8 @@ hours since the last dose; a missed scheduled check reminds the patient; a weari
 it generate the visit report and ask `pd-clinic`, a simulated clinic scheduling agent, for a follow-up slot.
 Texts go through a small Photon sidecar, and caregivers can reply ("today", "last dose", "report") and get answers
 from the data. The agent describes patterns only and refuses dose questions.
+
+<p align="center"><img src="assets/imessage.jpg" width="420" alt="Care agent replies over iMessage"></p>
 
 | Agent | Role | Address |
 |---|---|---|
