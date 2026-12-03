@@ -144,14 +144,14 @@ function agentFeed(actions) {
 }
 
 function renderRecord(rec, outbox) {
-  if (!rec) { $("record-meta").innerHTML = "<div><dt>Status</dt><dd>FinchNode unreachable; using the TapTrack schedule</dd></div>"; return; }
+  if (!rec) { $("record-meta").innerHTML = "<div><dt>Status</dt><dd>FinchNode unreachable; using the configured schedule</dd></div>"; return; }
   $("record-src").textContent = rec.mode.startsWith("sandbox") ? "FinchNode · sandbox" : "FinchNode · live API";
   const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${TT.esc(v)}</dd></div>` : "");
   $("record-meta").innerHTML =
     row("Record ID", rec.record_id || rec.subject) +
     row("Source EHR", rec.source_name) +
     row("Pulled from", `${rec.api_host || "api.finchnode.com"} · ${rec.fetched_at ? TT.fmtTime(rec.fetched_at) : ""}`);
-  $("record-sub").textContent = `${rec.name || "Patient"}${rec.age ? `, ${rec.age}` : ""}${rec.gender ? `, ${rec.gender}` : ""} · dose times from ${rec.levodopa_order ? "FinchNode order" : "TapTrack schedule"}`;
+  $("record-sub").textContent = `${rec.name || "Patient"}${rec.age ? `, ${rec.age}` : ""}${rec.gender ? `, ${rec.gender}` : ""} · dose times from ${rec.levodopa_order ? "FinchNode order" : "configured schedule"}`;
   const queued = outbox.filter((o) => o.kind === "fhir_observation").length;
   const tiles = [
     { label: "Conditions", value: rec.conditions.length, note: rec.conditions.slice(0, 2).join(", ") || "none" },

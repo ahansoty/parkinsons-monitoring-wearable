@@ -1,6 +1,6 @@
 """FastAPI app: REST data, websocket live results, and the dashboard (static/).
 
-Run: python -m taptrack.server   (or uvicorn taptrack.server:app)
+Run: python -m pdmonitor.server   (or uvicorn pdmonitor.server:app)
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from . import analysis, config, notify, report, synth
 from .bridge import Bridge
 from .storage import get_store
 
-log = logging.getLogger("taptrack.server")
+log = logging.getLogger("pdmonitor.server")
 STATIC = config.ROOT / "static"
 
 
@@ -87,7 +87,7 @@ async def lifespan(app: FastAPI):
         bridge.join(timeout=3)
 
 
-app = FastAPI(title="TapTrack PD", lifespan=lifespan)
+app = FastAPI(title="Parkinson's Monitoring Wearable", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -387,7 +387,7 @@ def send_notification(n: NotifyIn):
 
 @app.post("/api/notify/test")
 def test_notification():
-    text = f"TapTrack test message: notifications for {notify.first_name()} are working."
+    text = f"Test message: notifications for {notify.first_name()} are working."
     r = notify.send("caregiver", text, store(), kind="test_message", source="dashboard")
     hub.publish({"type": "notification", "kind": "test_message", "sent": r.get("ok"), "error": r.get("error")})
     return {**r, "text": text}
@@ -449,7 +449,7 @@ async def on_error(request, exc):
 def main():
     import uvicorn
 
-    uvicorn.run("taptrack.server:app", host=config.HOST, port=config.PORT, log_level="info")
+    uvicorn.run("pdmonitor.server:app", host=config.HOST, port=config.PORT, log_level="info")
 
 
 if __name__ == "__main__":

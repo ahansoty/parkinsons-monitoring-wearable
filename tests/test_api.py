@@ -10,10 +10,10 @@ def client(tmp_path_factory):
     os.environ["BRIDGE"] = "false"
     import importlib
 
-    from taptrack import config, storage
+    from pdmonitor import config, storage
     importlib.reload(config)
     storage._store = None
-    from taptrack import server
+    from pdmonitor import server
     importlib.reload(server)
     with TestClient(server.app) as c:
         yield c, server

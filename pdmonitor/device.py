@@ -16,7 +16,7 @@ import numpy as np
 
 from . import config
 
-log = logging.getLogger("taptrack.device")
+log = logging.getLogger("pdmonitor.device")
 COLORS = ("gray", "yellow", "green", "blue", "red")
 
 

@@ -1,6 +1,4 @@
-# TapTrack PD
-
-A Parkinson's monitoring wearable.
+# Parkinson's Monitoring Wearable
 
 A wrist-worn tracker for Parkinson's "wearing-off". A FREE-WILi on a watch strap runs a one-minute motor
 check several times a day, tags every result with the time since the last levodopa dose, and turns two weeks
@@ -8,8 +6,6 @@ of checks into a dose-response picture for the neurologist. A care agent watches
 over iMessage when a check comes back much lower than usual, and sends the clinic a visit report.
 
 Built at MHacks 2026, where it won first place in the Tiger Data track.
-
-<p align="center"><img src="assets/device.jpg" width="820" alt="The FREE-WILi on the wrist showing the Get ready screen"></p>
 
 _Decision support for clinicians, not a diagnostic device. All patient data in the screenshots is synthetic._
 
@@ -59,27 +55,25 @@ thing in plain words: how things look right now, the last and next dose, and mis
 
 ### Care agent and iMessage
 
-`taptrack-care` is a Fetch.ai uAgent (Agentverse mailbox, Agent Chat Protocol, reachable through ASI:One). It
+`pd-care` is a Fetch.ai uAgent (Agentverse mailbox, Agent Chat Protocol, reachable through ASI:One). It
 polls the API and acts on what it sees: a "much lower" check texts the caregiver with the score, the usual, and
 hours since the last dose; a missed scheduled check reminds the patient; a wearing-off pattern over 14 days makes
-it generate the visit report and ask `taptrack-clinic`, a simulated clinic scheduling agent, for a follow-up slot.
+it generate the visit report and ask `pd-clinic`, a simulated clinic scheduling agent, for a follow-up slot.
 Texts go through a small Photon sidecar, and caregivers can reply ("today", "last dose", "report") and get answers
 from the data. The agent describes patterns only and refuses dose questions.
 
-<p align="center"><img src="assets/imessage.jpg" width="420" alt="Care agent replies over iMessage"></p>
-
 | Agent | Role | Address |
 |---|---|---|
-| `taptrack-care` | Care-team agent (mailbox, chat protocol, iMessage) | `agent1q0m06w5n433l7wlefgjw5pmvu0eweuepj3trmgp926wwn7wykjefs3pj0n2` |
-| `taptrack-clinic` | Clinic scheduling agent, answers `FollowUpRequest` with a `FollowUpOffer` | `agent1qtnz8722nfr5vqsjd3qdwwgevuwnu4d3e5lvgcywnavd2j8xnvycyfsp8px` |
+| `pd-care` | Care-team agent (mailbox, chat protocol, iMessage) | `agent1q0m06w5n433l7wlefgjw5pmvu0eweuepj3trmgp926wwn7wykjefs3pj0n2` |
+| `pd-clinic` | Clinic scheduling agent, answers `FollowUpRequest` with a `FollowUpOffer` | `agent1qtnz8722nfr5vqsjd3qdwwgevuwnu4d3e5lvgcywnavd2j8xnvycyfsp8px` |
 
 ## Repository layout
 
 ```
-taptrack/     app: device bridge, metrics and scoring, storage, FastAPI server, report generation, integrations
+pdmonitor/    app: device bridge, metrics and scoring, storage, FastAPI server, report generation, integrations
 static/       clinician and caregiver dashboards (vanilla HTML/CSS/JS, no build step)
 screens/      wrist screen designs: design.py renders SVG -> PNG -> .fwi for the 320x240 display
-agent/        Fetch.ai agents (taptrack-care, taptrack-clinic)
+agent/        Fetch.ai agents (pd-care, pd-clinic)
 photon/       iMessage sidecar (Node, Photon Spectrum)
 hardware/     device checks and the measured hardware notes
 scripts/      setup and tools: seed data, voice prompts, screen upload, Figma sync, end-to-end and UI checks

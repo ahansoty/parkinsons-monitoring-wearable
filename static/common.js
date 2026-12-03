@@ -1,4 +1,4 @@
-// Shared helpers for the TapTrack PD dashboards (no build step, no external libs).
+// Shared helpers for the Parkinson's Monitoring Wearable dashboards (no build step, no external libs).
 const TT = (() => {
   const SVGNS = "http://www.w3.org/2000/svg";
   const api = async (path, opts = {}) => {

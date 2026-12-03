@@ -1,14 +1,14 @@
-// TapTrack PD <-> iMessage via Photon Spectrum (spectrum-ts, cloud iMessage lines; no Mac needed).
+// Parkinson's Monitoring Wearable <-> iMessage via Photon Spectrum (spectrum-ts, cloud iMessage lines; no Mac needed).
 //
 //   node photon/sidecar.mjs
 //
 // - POST http://127.0.0.1:$PHOTON_PORT/send  {"to": "caregiver"|"patient"|"+1555...", "text": "..."}
 // - GET  /health
-// - Inbound iMessages (e.g. the caregiver asking "how is mom today?") are forwarded to the TapTrack API
+// - Inbound iMessages (e.g. the caregiver asking "how is mom today?") are forwarded to the server API
 //   POST /api/chat, and the reply is sent back in the same conversation (context is kept per sender
 //   by the API).
 // Spectrum has no HTTP send API, so this small Node process is the documented way for a Python app to send.
-// Env (../.env): PHOTON_PROJECT_ID, PHOTON_PROJECT_SECRET, CAREGIVER_PHONE, PATIENT_PHONE, PHOTON_PORT, TAPTRACK_URL.
+// Env (../.env): PHOTON_PROJECT_ID, PHOTON_PROJECT_SECRET, CAREGIVER_PHONE, PATIENT_PHONE, PHOTON_PORT, PDMONITOR_URL.
 // Missing credentials -> the server still starts and /send answers {ok:false, error:"Photon not configured"}.
 import http from "node:http";
 
@@ -18,7 +18,7 @@ const env = (k, d = "") => (process.env[k] ?? "").trim() || d;
 const PROJECT_ID = env("PHOTON_PROJECT_ID", env("SPECTRUM_PROJECT_ID"));
 const PROJECT_SECRET = env("PHOTON_PROJECT_SECRET", env("SPECTRUM_PROJECT_SECRET"));
 const PORT = Number(env("PHOTON_PORT", "8790"));
-const API = env("TAPTRACK_URL", `http://127.0.0.1:${env("PORT", "8000")}`);
+const API = env("PDMONITOR_URL", `http://127.0.0.1:${env("PORT", "8000")}`);
 const PHONES = { caregiver: env("CAREGIVER_PHONE"), patient: env("PATIENT_PHONE") };
 
 let im = null;
@@ -104,5 +104,5 @@ const server = http.createServer(async (req, res) => {
   reply(404, { ok: false, error: "not found" });
 });
 
-server.listen(PORT, "127.0.0.1", () => log(`listening on 127.0.0.1:${PORT}; TapTrack API ${API}`));
+server.listen(PORT, "127.0.0.1", () => log(`listening on 127.0.0.1:${PORT}; server API ${API}`));
 connect();

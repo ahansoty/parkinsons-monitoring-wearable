@@ -5,7 +5,7 @@ import threading
 
 from . import config, finchnode
 
-log = logging.getLogger("taptrack.integrations")
+log = logging.getLogger("pdmonitor.integrations")
 
 
 def apply_patient(p: dict | None):

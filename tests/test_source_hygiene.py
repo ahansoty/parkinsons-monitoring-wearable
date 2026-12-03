@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GLOBS = ["taptrack/*.py", "static/*.js", "static/*.html", "static/*.css", "docs/*.html", "scripts/*.py",
+GLOBS = ["pdmonitor/*.py", "static/*.js", "static/*.html", "static/*.css", "docs/*.html", "scripts/*.py",
          "agent/*.py", "screens/*.py", "photon/*.mjs"]
 
 

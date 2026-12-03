@@ -20,7 +20,7 @@ import httpx
 
 from . import config
 
-log = logging.getLogger("taptrack.finchnode")
+log = logging.getLogger("pdmonitor.finchnode")
 CATEGORIES = "demographics,medications,conditions,allergies"
 LEVODOPA = re.compile(r"levodopa|sinemet|rytary|carbidopa", re.I)
 FREQ_TIMES = {  # frequency text -> dose clock times
@@ -82,7 +82,7 @@ def doses_per_day(text: str) -> int | None:
 
 
 def summarize(record: dict) -> dict:
-    """Pull out what TapTrack needs: who, conditions, meds, and a levodopa schedule if present."""
+    """Pull out what the app needs: who, conditions, meds, and a levodopa schedule if present."""
     data = record.get("data", {})
     demo = data.get("demographics") or {}
     if isinstance(demo, list):
@@ -95,7 +95,7 @@ def summarize(record: dict) -> dict:
         age = today.year - b.year - ((today.month, today.day) < (b.month, b.day))
     meds = [m for m in data.get("medications", []) if (m.get("status") or "active") == "active"]
     levo = next((m for m in meds if LEVODOPA.search(m.get("name", ""))), None)
-    schedule, schedule_source = list(config.DOSE_TIMES), "TapTrack configuration"
+    schedule, schedule_source = list(config.DOSE_TIMES), "app configuration"
     if levo:
         n = doses_per_day(f"{levo.get('frequency') or ''} {levo.get('dosage') or ''}")
         if n in FREQ_TIMES:
@@ -143,8 +143,8 @@ def observation(check: dict) -> dict:
     return {
         "resourceType": "Observation", "status": "final" if check.get("complete", True) else "preliminary",
         "category": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam"}]}],
-        "code": {"text": "TapTrack PD composite motor score (wrist check)"},
-        "subject": {"reference": f"Patient/{(config.env('FINCHNODE_PATIENT_ID') or 'taptrack-patient')}"},
+        "code": {"text": "Parkinson's Monitoring Wearable composite motor score (wrist check)"},
+        "subject": {"reference": f"Patient/{(config.env('FINCHNODE_PATIENT_ID') or 'pd-patient')}"},
         "effectiveDateTime": ts,
         "valueQuantity": {"value": check.get("score"), "unit": "score (0-100, 85 = personal baseline)"},
         "component": comps,

@@ -13,7 +13,7 @@ import time
 
 from . import analysis, config
 
-log = logging.getLogger("taptrack.report")
+log = logging.getLogger("pdmonitor.report")
 
 SYSTEM = """You write documentation for a neurologist from wrist-sensor data of a person with Parkinson's disease.
 Rules you must follow:
@@ -78,7 +78,7 @@ def template(f: dict) -> dict:
     rec = f.get("patient_record") or {}
     who = f"{rec.get('name') or f['patient_name']}" + (f", {rec['age']} y" if rec.get("age") else "")
     lines = [
-        f"# TapTrack PD visit report: {who}",
+        f"# Parkinson's Monitoring Wearable visit report: {who}",
         f"**Period:** {f['period']['from']} to {f['period']['to']} ({f['period']['days']} days). "
         f"**Checks:** {f['n_checks']} completed, {f['n_missed_checks']} scheduled checks missed. "
         f"**Doses logged:** {f['n_doses_logged']} (schedule {', '.join(f['dose_schedule'])}"

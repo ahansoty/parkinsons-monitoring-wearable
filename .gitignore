@@ -20,4 +20,3 @@ audio/
 # local video files
 *.mp4
 *.MOV
-!docs/media/demo.mp4

@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from taptrack import audio, config  # noqa: E402
+from pdmonitor import audio, config  # noqa: E402
 
 EL_RATES = (8000, 16000, 22050, 24000, 44100)
 
@@ -90,9 +90,9 @@ def generate(rate: int) -> list[Path]:
 
 
 def upload(play: str | None):
-    from taptrack.bridge import Bridge
-    from taptrack.device import FreeWiliDevice
-    from taptrack.storage import get_store
+    from pdmonitor.bridge import Bridge
+    from pdmonitor.device import FreeWiliDevice
+    from pdmonitor.storage import get_store
 
     dev = FreeWiliDevice()
     if not dev.open():

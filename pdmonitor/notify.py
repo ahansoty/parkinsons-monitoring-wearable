@@ -1,7 +1,7 @@
 """Phone notifications through Photon Spectrum (iMessage) via the Node sidecar (photon/sidecar.mjs),
-plus the two-way caregiver chat that answers from TapTrack data.
+plus the two-way caregiver chat that answers from the stored data.
 
-Who decides: the Fetch.ai care agent (agent/taptrack_agent.py) decides when to notify and calls
+Who decides: the Fetch.ai care agent (agent/care_agent.py) decides when to notify and calls
 POST /api/notify. If the agent is not running, the server sends the red-score alert itself so the
 caregiver is never left uninformed. Messages describe patterns only, never medication advice.
 """
@@ -16,7 +16,7 @@ import httpx
 
 from . import analysis, config, report
 
-log = logging.getLogger("taptrack.notify")
+log = logging.getLogger("pdmonitor.notify")
 
 
 def first_name() -> str:
@@ -42,20 +42,20 @@ def _hm(minutes) -> str:
 def red_alert(check: dict, baseline_mean: float = 85) -> str:
     level_word = {"low": "much lower than usual", "fair": "lower than usual", "good": "close to usual"}.get(check.get("level"), "recorded")
     alert = check.get("level") == "low"
-    return (f"{'TapTrack alert' if alert else 'TapTrack update'}: {first_name()}'s {_clock(check['ts'])} check was {level_word} "
+    return (f"{'Wearable alert' if alert else 'Wearable update'}: {first_name()}'s {_clock(check['ts'])} check was {level_word} "
             f"(score {round(check['score'])}; usual is about {round(baseline_mean)}). It was {_hm(check.get('minutes_since_dose'))}. "
             f"Reply 'today' for a summary.")
 
 
 def missed_reminder(slot: dict) -> str:
-    return (f"Hi {first_name()}, your {_clock(slot['ts'])} TapTrack check is waiting. When you're ready, press the blue "
+    return (f"Hi {first_name()}, your {_clock(slot['ts'])} wrist check is waiting. When you're ready, press the blue "
             f"button on your watch. It takes about a minute.")
 
 
 def report_sent(doctor: str, appointment: str | None, onset_minutes) -> str:
     when = f" Proposed follow-up: {appointment}." if appointment else ""
     pattern = f" The report shows scores dropping about {onset_minutes / 60:.1f} h after doses." if onset_minutes else ""
-    return f"TapTrack sent {first_name()}'s 14-day visit report to {doctor} and requested a follow-up visit.{when}{pattern}"
+    return f"The care agent sent {first_name()}'s 14-day visit report to {doctor} and requested a follow-up visit.{when}{pattern}"
 
 
 # ------------------------------------------------------------------ transport
@@ -151,7 +151,7 @@ def chat_reply(store, sender: str, text: str, role: str = "caregiver") -> str:
             day = day or today
             reply = day_summary(store, day)
         else:
-            reply = ("I can answer from TapTrack data: 'today', 'yesterday', 'last check', 'missed', 'last dose', "
+            reply = ("I can answer from the wearable's data: 'today', 'yesterday', 'last check', 'missed', 'last dose', "
                      "or 'report'.")
     reply, _ = report.guard(reply)
     ctx["turns"] = (ctx.get("turns", []) + [{"q": text, "a": reply, "at": time.time()}])[-10:]

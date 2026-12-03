@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "screens"))
 import design  # noqa: E402
-from taptrack.bridge import Bridge  # noqa: E402
-from taptrack.device import FreeWiliDevice  # noqa: E402
-from taptrack.storage import get_store  # noqa: E402
+from pdmonitor.bridge import Bridge  # noqa: E402
+from pdmonitor.device import FreeWiliDevice  # noqa: E402
+from pdmonitor.storage import get_store  # noqa: E402
 
 design.to_fwi()
 dev = FreeWiliDevice()

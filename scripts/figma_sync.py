@@ -19,7 +19,7 @@ import httpx
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "screens"))
-from taptrack.config import env  # noqa: E402
+from pdmonitor.config import env  # noqa: E402
 import design  # noqa: E402
 
 API = "https://api.figma.com/v1"

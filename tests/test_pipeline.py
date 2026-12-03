@@ -2,10 +2,10 @@ import time
 
 import pytest
 
-from taptrack import synth
-from taptrack.bridge import Bridge
-from taptrack.device import SimDevice
-from taptrack.storage import Storage
+from pdmonitor import synth
+from pdmonitor.bridge import Bridge
+from pdmonitor.device import SimDevice
+from pdmonitor.storage import Storage
 
 
 @pytest.fixture
@@ -82,8 +82,8 @@ def test_red_button_logs_dose(store):
 
 def test_disconnect_switches_to_demo_replay(store, monkeypatch):
     """A FREE-WILi that drops mid-session -> simulated replay keeps the dashboard live."""
-    from taptrack import bridge as bridge_mod, config
-    from taptrack.device import FreeWiliDevice
+    from pdmonitor import bridge as bridge_mod, config
+    from pdmonitor.device import FreeWiliDevice
 
     class FlakyWili(FreeWiliDevice):
         def open(self):
@@ -117,7 +117,7 @@ def test_disconnect_switches_to_demo_replay(store, monkeypatch):
 
 def test_dashboard_simulated_check_on_real_device_measures_all_tests(store):
     """Regression: a simulated check started while a real device is attached must stream sim accel."""
-    from taptrack.device import FreeWiliDevice
+    from pdmonitor.device import FreeWiliDevice
 
     class IdleWili(FreeWiliDevice):
         def _call(self, label, fn, *args):

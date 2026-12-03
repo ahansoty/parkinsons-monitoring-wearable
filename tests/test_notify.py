@@ -1,7 +1,7 @@
 import time
 
-from taptrack import notify, report
-from taptrack.storage import Storage
+from pdmonitor import notify, report
+from pdmonitor.storage import Storage
 
 
 def make_store(tmp_path):
@@ -45,7 +45,7 @@ def test_chat_context_and_refusal(tmp_path):
 
 
 def test_good_check_never_triggers_alert(monkeypatch):
-    from taptrack import config, server
+    from pdmonitor import config, server
     sent = []
     monkeypatch.setattr(config, "DEMO_MODE", False)
     monkeypatch.setattr(server.notify, "send", lambda *a, **k: sent.append(a) or {"ok": True})

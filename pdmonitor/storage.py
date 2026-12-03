@@ -13,7 +13,7 @@ import time
 
 from . import config
 
-log = logging.getLogger("taptrack.storage")
+log = logging.getLogger("pdmonitor.storage")
 
 TABLES = {
     "doses": "id {pk}, ts {ts} NOT NULL, med TEXT, source TEXT",
@@ -37,7 +37,7 @@ class Storage:
 
             self.pg = True
             # own schema: never collide with other apps' tables in a shared database
-            self.schema = config.env("DB_SCHEMA", "taptrack")
+            self.schema = config.env("DB_SCHEMA", "pdmonitor")
             self._connect_pg()
             self.kind = "timescale"
         else:

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TapTrack PD</title>
+  <title>Parkinson's Monitoring Wearable</title>
   <meta name="description" content="A wrist-worn Parkinson's wearing-off tracker. Motor checks several times a day, tagged with time since the last levodopa dose, turned into a dose-response picture for the neurologist.">
-  <meta property="og:title" content="TapTrack PD">
-  <meta property="og:description" content="Parkinson's changes hour by hour, but neurologists see it a few times a year. TapTrack PD shows them the hours they're missing.">
+  <meta property="og:title" content="Parkinson's Monitoring Wearable">
+  <meta property="og:description" content="Parkinson's changes hour by hour, but neurologists see it a few times a year. Parkinson's Monitoring Wearable shows them the hours they're missing.">
   <meta property="og:image" content="img/dashboard.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F766E'/><path d='M6 17h5l3-7 4 13 3-6h5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
     .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
     .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
-    /* top bar = wrist top bar: dot + TAPTRACK PD, right label, hairline rule */
+    /* top bar = wrist top bar: dot + product name, right label, hairline rule */
     header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(8px); }
     header.top .wrap { display: flex; align-items: center; gap: 16px; height: 58px; border-bottom: 1px solid var(--rule); }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -95,11 +95,6 @@
     .talk q { color: var(--ink); font-weight: 600; }
     .talk .actions { margin-top: 0; flex-wrap: nowrap; }
     @media (max-width: 760px) { .talk { grid-template-columns: 1fr; } .talk .actions { flex-wrap: wrap; } }
-    .video-slot { position: relative; margin-top: 18px; border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); background: var(--panel); aspect-ratio: 16 / 9; }
-    .video-slot video { width: 100%; height: 100%; display: block; background: #0E1522; }
-    .video-slot video[hidden], .video-placeholder[hidden] { display: none; }
-    .video-placeholder { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; }
-    .video-placeholder p { margin: 0; color: var(--muted); }
     footer .links { margin-top: 8px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     footer .links a { color: var(--ink-2); font-size: .85rem; }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: .9rem; }
@@ -116,12 +111,11 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="TapTrack PD home">TapTrack PD</a>
+    <a class="brand" href="#top" aria-label="Parkinson's Monitoring Wearable home">Parkinson's Monitoring Wearable</a>
     <nav aria-label="Sections">
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#clinic">Clinicians</a>
       <a class="hide-sm" href="#talk">Care agent</a>
-      <a class="signin" href="#video">Demo</a>
     </nav>
   </div>
 </header>
@@ -131,10 +125,10 @@
     <div>
       <p class="kicker caps">For Parkinson's care</p>
       <h1>Parkinson's changes hour&nbsp;by&nbsp;hour.</h1>
-      <p class="tagline">Neurologists see it a few times a year. TapTrack PD shows them the hours they're missing.</p>
+      <p class="tagline">Neurologists see it a few times a year. Parkinson's Monitoring Wearable shows them the hours they're missing.</p>
       <p class="lede">A short check on the wrist, several times a day, tagged with the time since the last levodopa dose.</p>
       <div class="actions">
-        <a class="btn primary" href="#video">Watch the demo</a>
+        <a class="btn primary" href="#how">How it works</a>
         <a class="btn" href="#talk">Talk to the care agent</a>
       </div>
     </div>
@@ -159,23 +153,7 @@
     <div class="wrap grid3">
       <div class="panel low"><span class="caps">The problem</span><div class="big">3–5 doses</div><p>Levodopa is often taken several times a day, and each dose can wear off before the next.</p></div>
       <div class="panel fair"><span class="caps">Today</span><div class="big">A few visits</div><p>A year with the neurologist, adjusting dose timing from what patients remember.</p></div>
-      <div class="panel good"><span class="caps">TapTrack PD</span><div class="big">~1 minute</div><p>Per check on the wrist: hand flips, tremor, taps and voice, guided by voice prompts.</p></div>
-    </div>
-  </section>
-
-  <section id="video" style="padding-top:8px">
-    <div class="wrap">
-      <p class="kicker caps">Demo</p>
-      <h2>See it in action</h2>
-      <div class="video-slot">
-        <video id="demo-video" controls preload="metadata" playsinline poster="img/dashboard.jpg" hidden>
-          <source src="media/demo.mp4" type="video/mp4">
-        </video>
-        <div class="video-placeholder" id="video-placeholder">
-          <span class="caps">Demo video</span>
-          <p>The walkthrough video will appear here.</p>
-        </div>
-      </div>
+      <div class="panel good"><span class="caps">Parkinson's Monitoring Wearable</span><div class="big">~1 minute</div><p>Per check on the wrist: hand flips, tremor, taps and voice, guided by voice prompts.</p></div>
     </div>
   </section>
 
@@ -224,10 +202,10 @@
         <p>A care agent watches every check. When a result comes back much lower than usual, it texts the caregiver. When a check is missed, it nudges the patient. When a wearing-off pattern appears, it sends the visit report to the clinic's scheduling agent and asks for a follow-up. Caregivers can text back any time to ask how the day is going.</p>
       </div>
       <div class="device" aria-label="Example iMessage conversation">
-        <div class="msg">TapTrack alert: Harriet's 2:41 PM check was much lower than usual (score 38; usual is about 85). It was 3 h 10 min after the last dose. Reply 'today' for a summary.</div>
+        <div class="msg">Wearable alert: Harriet's 2:41 PM check was much lower than usual (score 38; usual is about 85). It was 3 h 10 min after the last dose. Reply 'today' for a summary.</div>
         <div class="msg me">today</div>
         <div class="msg">Today: 6 checks, average 52. Latest at 2:41 PM was much lower than usual (38). Lowest was 38 at 2:41 PM, 3 h 10 min after the last dose. 3 doses logged, 1 check missed.</div>
-        <div class="msg">TapTrack sent Harriet's 14-day visit report to Dr. Patel (Movement Disorders Clinic) and requested a follow-up visit. Proposed follow-up: Tue Oct 6, 10:30 AM.</div>
+        <div class="msg">The care agent sent Harriet's 14-day visit report to Dr. Patel (Movement Disorders Clinic) and requested a follow-up visit. Proposed follow-up: Tue Oct 6, 10:30 AM.</div>
       </div>
     </div>
   </section>
@@ -250,9 +228,9 @@
   <section>
     <div class="wrap">
       <div class="panel good" style="text-align:center;padding:36px 28px">
-        <span class="caps">TapTrack PD</span>
+        <span class="caps">Parkinson's Monitoring Wearable</span>
         <h2 style="margin:8px auto 18px;max-width:22em">The hours between visits, in front of the neurologist.</h2>
-        <div class="actions" style="justify-content:center;margin-top:0"><a class="btn primary" href="#video">Watch the demo</a><a class="btn" href="#how">How it works</a></div>
+        <div class="actions" style="justify-content:center;margin-top:0"><a class="btn primary" href="#how">How it works</a><a class="btn" href="#talk">Talk to the care agent</a></div>
       </div>
     </div>
   </section>
@@ -262,16 +240,8 @@
   <div class="wrap">
     <strong>Decision support for clinicians. Not a diagnostic device.</strong>
     Example patient data is synthetic. Never change medication without talking to your care team.
-    <div class="links"><a href="https://github.com/ahansoty/taptrack-pd" target="_blank" rel="noopener">Source code</a><a href="https://agentverse.ai/agents/details/agent1q0m06w5n433l7wlefgjw5pmvu0eweuepj3trmgp926wwn7wykjefs3pj0n2/profile" target="_blank" rel="noopener">Agent profile</a><a href="#talk">Care agent chat</a></div>
+    <div class="links"><a href="https://github.com/ahansoty/parkinsons-monitoring-wearable" target="_blank" rel="noopener">Source code</a><a href="https://agentverse.ai/agents/details/agent1q0m06w5n433l7wlefgjw5pmvu0eweuepj3trmgp926wwn7wykjefs3pj0n2/profile" target="_blank" rel="noopener">Agent profile</a><a href="#talk">Care agent chat</a></div>
   </div>
 </footer>
-<script>
-  // show the demo video once media/demo.mp4 exists; otherwise keep the placeholder
-  (function () {
-    var v = document.getElementById("demo-video"), ph = document.getElementById("video-placeholder");
-    v.addEventListener("loadedmetadata", function () { v.hidden = false; ph.hidden = true; });
-    v.load();
-  })();
-</script>
 </body>
 </html>

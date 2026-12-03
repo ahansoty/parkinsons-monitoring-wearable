@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from taptrack import synth  # noqa: E402
-from taptrack.storage import get_store  # noqa: E402
+from pdmonitor import synth  # noqa: E402
+from pdmonitor.storage import get_store  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=14)

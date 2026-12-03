@@ -17,7 +17,7 @@ from . import analysis, audio, config, metrics, scoring, synth
 from .device import BaseDevice, FreeWiliDevice, SimDevice, accel_arrays
 from .storage import Storage
 
-log = logging.getLogger("taptrack.bridge")
+log = logging.getLogger("pdmonitor.bridge")
 
 STEPS = [
     # name, seconds, screen text
@@ -35,9 +35,9 @@ SCREEN_DIR = config.ROOT / "screens" / "fwi"
 HOME_BY_LEVEL = {"good": "home_g", "fair": "home_y", "low": "home_r"}
 RESULT_BY_LEVEL = {"good": "res_g", "fair": "res_y", "low": "res_r"}
 HOME_TEXT = {  # text fallback when screens aren't uploaded
-    "home_n": "TapTrack PD\nblue = check\nred = took meds", "home_g": "TapTrack PD\nLast check: GOOD",
-    "home_y": "TapTrack PD\nLast check:\nLOWER THAN USUAL", "home_r": "TapTrack PD\nLast check:\nMUCH LOWER",
-    "home_due": "TapTrack PD\nCHECK DUE\npress blue", "home_med": "Dose logged",
+    "home_n": "Parkinson's Monitoring Wearable\nblue = check\nred = took meds", "home_g": "Parkinson's Monitoring Wearable\nLast check: GOOD",
+    "home_y": "Parkinson's Monitoring Wearable\nLast check:\nLOWER THAN USUAL", "home_r": "Parkinson's Monitoring Wearable\nLast check:\nMUCH LOWER",
+    "home_due": "Parkinson's Monitoring Wearable\nCHECK DUE\npress blue", "home_med": "Dose logged",
 }
 RESULT_HOLD_S = float(config.env("RESULT_HOLD_S", "60"))  # result screen, then back to main
 DOSE_CONFIRM_S = 3.0
@@ -53,7 +53,7 @@ class Bridge(threading.Thread):
     def __init__(self, store: Storage, publish=None, device: BaseDevice | None = None,
                  duration_scale: float = 1.0, auto_advance: bool | None = None,
                  demo_interval_s: float | None = None):
-        super().__init__(daemon=True, name="taptrack-bridge")
+        super().__init__(daemon=True, name="pdmonitor-bridge")
         self.store = store
         self.publish = publish or (lambda ev: None)
         self.device = device
@@ -150,7 +150,7 @@ class Bridge(threading.Thread):
             return
         name = self._desired_home()
         if force or dev.current_screen != name:
-            dev.screen(name, HOME_TEXT.get(name, "TapTrack PD"))
+            dev.screen(name, HOME_TEXT.get(name, "Parkinson's Monitoring Wearable"))
 
     def _sync_sounds(self):
         """Upload beeps (tone API is broken on fw v54) and any ElevenLabs prompts not yet on the device."""

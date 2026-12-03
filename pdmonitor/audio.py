@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import config
 
-log = logging.getLogger("taptrack.audio")
+log = logging.getLogger("pdmonitor.audio")
 
 # 8.3 names on the device -> spoken text
 PROMPTS = {

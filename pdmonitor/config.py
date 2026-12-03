@@ -22,7 +22,7 @@ DATA_DIR.mkdir(exist_ok=True)
 AUDIO_DIR = ROOT / "audio"
 
 DATABASE_URL = env("DATABASE_URL")
-SQLITE_PATH = Path(env("SQLITE_PATH", str(DATA_DIR / "taptrack.db")))
+SQLITE_PATH = Path(env("SQLITE_PATH", str(DATA_DIR / "pdmonitor.db")))
 
 DEMO_MODE = _flag("DEMO_MODE")
 # Run the check without waiting for blue presses between tests (useful for demos / tests).

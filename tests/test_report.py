@@ -1,7 +1,7 @@
 import time
 
-from taptrack import finchnode, report, synth
-from taptrack.storage import Storage
+from pdmonitor import finchnode, report, synth
+from pdmonitor.storage import Storage
 
 
 def test_guard_removes_dose_advice_only():
@@ -48,7 +48,7 @@ def test_summarize_uses_levodopa_order():
 
 def test_summarize_without_levodopa_falls_back():
     s = finchnode.summarize({"data": {"demographics": {}, "medications": [{"name": "apixaban", "status": "active"}]}})
-    assert s["levodopa_order"] is None and s["schedule_source"] == "TapTrack configuration"
+    assert s["levodopa_order"] is None and s["schedule_source"] == "app configuration"
 
 
 def test_observation_is_fhir_shaped():

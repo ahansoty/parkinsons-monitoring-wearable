@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from taptrack import metrics, scoring
+from pdmonitor import metrics, scoring
 
 RNG = np.random.default_rng(0)
 

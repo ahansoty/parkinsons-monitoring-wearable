@@ -1,4 +1,4 @@
-"""Hardware check for the FREE-WILi used by TapTrack PD.
+"""Hardware check for the FREE-WILi used by Parkinson's Monitoring Wearable.
 
 Run:  python hardware/device_test.py            (full test, prompts appear on the device screen)
       python hardware/device_test.py clip.wav   (also upload and play your own .wav)
@@ -98,7 +98,7 @@ def main():
         dev.set_event_callback(on_event)
 
         # 2. Outputs
-        check("show_text_display", dev.show_text_display("TapTrack PD\nHW test"))
+        check("show_text_display", dev.show_text_display("PD Wearable\nHW test"))
         led_ok = all(dev.set_board_leds(io, 0, 60, 0).is_ok() for io in range(7))
         print(f"[{'OK' if led_ok else 'FAIL'}] set_board_leds x7 (green, check visually)")
         check("play_audio_tone", dev.play_audio_tone(880, 0.3, 0.5))

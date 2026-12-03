@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TapTrack PD: one-command start (Git Bash on Windows, macOS, Linux).
+# Parkinson's Monitoring Wearable: one-command start (Git Bash on Windows, macOS, Linux).
 #
 #   ./start.sh            server + wrist bridge + Photon sidecar + Fetch.ai agent
 #   ./start.sh --demo     same, with DEMO_MODE replay if the FREE-WILi is missing or unplugged
@@ -71,7 +71,7 @@ trap cleanup INT TERM EXIT
 [ "$SEED" = 1 ] && "$PY" scripts/seed.py | tail -12
 
 echo "[run] server on http://127.0.0.1:$PORT  (log: data/server.log)"
-"$PY" -m taptrack.server > data/server.log 2>&1 &
+"$PY" -m pdmonitor.server > data/server.log 2>&1 &
 PIDS+=($!)
 for _ in $(seq 1 60); do
   curl -sf "http://127.0.0.1:$PORT/api/status" >/dev/null 2>&1 && break
@@ -81,15 +81,15 @@ curl -sf "http://127.0.0.1:$PORT/api/status" >/dev/null || { echo "[error] serve
 
 if [ "$PHOTON" = 1 ]; then
   echo "[run] Photon iMessage sidecar (log: data/photon.log)"
-  TAPTRACK_URL="http://127.0.0.1:$PORT" node photon/sidecar.mjs > data/photon.log 2>&1 &
+  PDMONITOR_URL="http://127.0.0.1:$PORT" node photon/sidecar.mjs > data/photon.log 2>&1 &
   PIDS+=($!)
 fi
 if [ "$AGENT" = 1 ]; then
   echo "[run] Fetch.ai agents (log: data/agent.log)"
-  TAPTRACK_URL="http://127.0.0.1:$PORT" "$APY" -u agent/taptrack_agent.py > data/agent.log 2>&1 &
+  PDMONITOR_URL="http://127.0.0.1:$PORT" "$APY" -u agent/care_agent.py > data/agent.log 2>&1 &
   PIDS+=($!)
   sleep 6
-  grep -E "^taptrack-(care|clinic)|inspector|Mailbox" data/agent.log | head -5 || true
+  grep -E "^pd-(care|clinic)|inspector|Mailbox" data/agent.log | head -5 || true
 fi
 
 echo

@@ -1,17 +1,17 @@
-"""TapTrack PD care-team agent (Fetch.ai uAgents, Agentverse mailbox, ASI:One chat protocol).
+"""Parkinson's Monitoring Wearable care-team agent (Fetch.ai uAgents, Agentverse mailbox, ASI:One chat protocol).
 
 Two agents run in one process, each with its own server (port 8001 care, 8002 clinic):
-- taptrack-care  (mailbox, registered on Agentverse, discoverable in ASI:One): watches the TapTrack API and
+- pd-care  (mailbox, registered on Agentverse, discoverable in ASI:One): watches the server API and
   decides what to do:
     * red score on a wrist check      -> iMessage alert to the caregiver (Photon)
     * scheduled check missed          -> iMessage reminder to the patient (Photon)
     * wearing-off pattern in 14 days  -> generate the visit report, send it to the clinic agent with a
                                          follow-up request, then tell the caregiver (Photon)
   It also answers ASI:One chat ("how is she doing today?", "send the visit report", "book a follow-up").
-- taptrack-clinic (local): stands in for the neurology clinic's scheduling desk; receives the report and
+- pd-clinic (local): stands in for the neurology clinic's scheduling desk; receives the report and
   offers the next open follow-up slot. Agent-to-agent messaging = multi-agent orchestration.
 
-Run:  agent/.venv/Scripts/python agent/taptrack_agent.py   (TapTrack server must be running)
+Run:  agent/.venv/Scripts/python agent/care_agent.py   (the server must be running)
 Then open the Inspector link printed in the log -> Connect -> Mailbox (one time).
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ def env(k, d=""):
     return (os.getenv(k) or "").strip() or d
 
 
-API = env("TAPTRACK_URL", f"http://127.0.0.1:{env('PORT', '8000')}")
+API = env("PDMONITOR_URL", f"http://127.0.0.1:{env('PORT', '8000')}")
 POLL_S = float(env("AGENT_POLL_S", "3"))
 DEMO = env("DEMO_MODE", "false").lower() in ("1", "true", "yes")
 DEMO_ALERT_ALL = DEMO and env("DEMO_ALERT_ALL_CHECKS", "true").lower() != "false"
@@ -66,10 +66,10 @@ def seed(name: str) -> str:
     return f"{s}-{name}"
 
 
-care = Agent(name="taptrack-care", seed=seed("care"), port=int(env("AGENT_PORT", "8001")), mailbox=True,
+care = Agent(name="pd-care", seed=seed("care"), port=int(env("AGENT_PORT", "8001")), mailbox=True,
              publish_agent_details=True, readme_path=str(HERE / "README.md"))
 CLINIC_PORT = int(env("CLINIC_PORT", "8002"))
-clinic = Agent(name="taptrack-clinic", seed=seed("clinic"), port=CLINIC_PORT,
+clinic = Agent(name="pd-clinic", seed=seed("clinic"), port=CLINIC_PORT,
                endpoint=[f"http://127.0.0.1:{CLINIC_PORT}/submit"])
 
 
@@ -89,7 +89,7 @@ class FollowUpOffer(Model):
     slot_iso: str
 
 
-# ------------------------------------------------------------------ TapTrack API helpers
+# ------------------------------------------------------------------ server API helpers
 async def api(method: str, path: str, **kw):
     async with httpx.AsyncClient(base_url=API, timeout=30) as c:
         r = await c.request(method, path, **kw)
@@ -172,7 +172,7 @@ async def watch(ctx: Context):
         if n % max(1, int(120 / POLL_S)) == 1:
             await check_wearing_off(ctx)
     except httpx.HTTPError as ex:
-        ctx.logger.warning(f"TapTrack API unreachable at {API}: {ex}")
+        ctx.logger.warning(f"Server API unreachable at {API}: {ex}")
 
 
 @care.on_message(FollowUpOffer)
@@ -226,7 +226,7 @@ async def answer(ctx: Context, sender: str, q: str) -> str:
         r = await api("POST", "/api/chat", json={"from": f"asi1:{sender[-8:]}", "role": "asi1", "text": q})
         return r["reply"] + "\n\n(Decision support only. Not a diagnostic device.)"
     except httpx.HTTPError as ex:
-        return f"TapTrack is unreachable right now ({ex.__class__.__name__}). Please try again shortly."
+        return f"The monitoring server is unreachable right now ({ex.__class__.__name__}). Please try again shortly."
 
 
 @chat.on_message(ChatMessage)
@@ -251,8 +251,8 @@ if __name__ == "__main__":
     import asyncio
 
     port = int(env("AGENT_PORT", "8001"))
-    print(f"taptrack-care   {care.address}")
-    print(f"taptrack-clinic {clinic.address}")
+    print(f"pd-care   {care.address}")
+    print(f"pd-clinic {clinic.address}")
     # Each agent runs its own server (not a Bureau): the Agentverse inspector talks to
     # http://127.0.0.1:8001/agent_info and /connect, which a shared Bureau server can't answer
     # without an x-uagents-address header. Open this once, Connect -> Mailbox:

@@ -66,6 +66,8 @@ def apply_theme(name: str):
 
 
 DEFAULT_THEME = "clinical"  # chosen 2026-10-03 (A Clinical)
+# Short form of "Parkinson's Monitoring Wearable": the full name does not fit the 320 px top bar next to the right-hand label.
+BRAND = "Parkinson's Monitor"
 
 # 8.3 names on the device
 SCREENS = ["home_n", "home_g", "home_y", "home_r", "home_due", "home_med",
@@ -155,7 +157,7 @@ def status_block(y, color, label, word, foot, max_size=60):
 
 def home(name):
     color, label, word, foot = status_table()[name]
-    return svg(topbar("TapTrack PD") + status_block(62, color, label, word, foot)
+    return svg(topbar(BRAND) + status_block(62, color, label, word, foot)
                + legend({"gray": "BACK", "yellow": "TAP", "green": "TAP", "blue": "CHECK", "red": "MEDS"}), name)
 
 
@@ -163,7 +165,7 @@ def instruction(name, step, line1, line2, sub, art):
     hs = min(46, fit_serif(max(line1, line2, key=len), 290, 46))
     t = serif(16, 82, line1, hs) + (serif(16, 124, line2, hs) if line2 else "")
     sub_y = 150 if line2 else 112
-    return svg(topbar("TapTrack PD", f"Test {step} of 4") + t + text(16, sub_y, sub, 16, 400, BROWN_2, "start")
+    return svg(topbar(BRAND, f"Test {step} of 4") + t + text(16, sub_y, sub, 16, 400, BROWN_2, "start")
                + art + legend({"gray": "STOP"}), name)
 
 
@@ -214,17 +216,17 @@ def ready():
             + text(16, 124, "The next test starts when", 17, 400, BROWN_2, "start")
             + text(16, 146, "you press Start.", 17, 400, BROWN_2, "start")
             + f'<path d="M{BTN_X["blue"]},150 V188" {acc_style()}/><path d="M{BTN_X["blue"] - 7},181 l7,7 l7,-7" {acc_style()}/>')
-    return svg(topbar("TapTrack PD") + body + legend({"gray": "STOP", "blue": "START"}), "ready")
+    return svg(topbar(BRAND) + body + legend({"gray": "STOP", "blue": "START"}), "ready")
 
 
 def calculating():
     dots = "".join(f'<rect x="{16 + i * 22}" y="150" width="14" height="14" rx="{RADIUS // 3}" fill="{ORANGE if i < 3 else RULE}"/>' for i in range(4))
-    return svg(topbar("TapTrack PD", "Check complete") + serif(16, 92, "Calculating", 52)
+    return svg(topbar(BRAND, "Check complete") + serif(16, 92, "Calculating", 52)
                + text(16, 124, "Your score is on its way.", 17, 400, BROWN_2, "start") + dots, "calc")
 
 
 def result(name, color, word, foot):
-    return svg(topbar("TapTrack PD", "Check complete") + status_block(62, color, "Result", word, "")
+    return svg(topbar(BRAND, "Check complete") + status_block(62, color, "Result", word, "")
                + f'<rect x="14" y="200" width="{W - 28}" height="1" fill="{RULE}"/>'
                + text(16, 226, foot, 16, 400, BROWN_2, "start"), name)
 
@@ -284,7 +286,7 @@ def contact_sheet(path=HERE / "contact_sheet.png", scale=2):
     sheet = Image.new("RGB", (cols * (W * scale + pad) + pad, rows * (H * scale + pad + lab) + pad + 50), (238, 236, 230))
     d = ImageDraw.Draw(sheet)
     f = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 22)
-    d.text((pad, 14), "TapTrack PD · FREE-WILi screens (320x240, shown at 2x)", font=f, fill=(30, 30, 30))
+    d.text((pad, 14), "Wrist screens · FREE-WILi (320x240, shown at 2x)", font=f, fill=(30, 30, 30))
     for i, name in enumerate(SCREENS):
         im = Image.open(PNG_DIR / f"{name}.png").resize((W * scale, H * scale), Image.NEAREST)
         x = pad + (i % cols) * (W * scale + pad)
