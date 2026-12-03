@@ -1,5 +1,7 @@
 # TapTrack PD
 
+A Parkinson's monitoring wearable.
+
 A wrist-worn tracker for Parkinson's "wearing-off". A FREE-WILi on a watch strap runs a one-minute motor
 check several times a day, tags every result with the time since the last levodopa dose, and turns two weeks
 of checks into a dose-response picture for the neurologist. A care agent watches the data, texts the caregiver
